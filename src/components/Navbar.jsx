@@ -8,25 +8,24 @@ import { Button } from "@heroui/react";
 import Image from "next/image";
 // import { signOut, useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { signOut, useSession } from "@/lib/auth-client";
+import toast from "react-hot-toast";
+
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
-  //   const { data: session, isPending } = useSession();
-  // console.log(session);
+  
+  const {data:session, isPending} = useSession();
+ 
 
-  //   useEffect(() => {
-  //     const handleScroll = () => setScrolled(window.scrollY > 10);
-  //     window.addEventListener("scroll", handleScroll);
-  //     return () => window.removeEventListener("scroll", handleScroll);
-  //   }, []);
-
-  //   const handleLogOut = async () => {
-  //     await signOut();
-  //     router.push("/")
-
-  //   }
+  const handleLogout = async () => {
+        await signOut(); 
+        toast.success("Log out Successfully!");
+        router.push("/");
+  }
+ 
 
   return (
     <nav
@@ -77,9 +76,10 @@ export function Navbar() {
           </div>
 
           <div className="hidden md:flex items-center gap-4">
-            {/* {
-              !isPending && !session ? <> */}
-            <Link
+            {
+              !isPending && !session ? 
+            <>
+              <Link
               href="/login"
               className="font-medium text-slate-700 hover:text-blue-600 transition-colors"
             >
@@ -93,28 +93,28 @@ export function Navbar() {
                 Join Free
               </Button>
             </Link>
-            {/* </> : */}
+            </> : 
             <div className="relative group">
               <button className="flex items-center gap-3 p-1 rounded-full hover:bg-muted transition-colors border border-transparent hover:border-border">
                 <Image
                   width={40}
                   height={40}
-                  src={
+                  src={session?.user?.image || 
                     "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=400"
-                  } //session?.user?.image || // {session?.user?.name} 109 line er aituku 
+                  } //// {session?.user?.name} 109 line er aituku
                   alt="avatar"
                   className="w-10 h-10 rounded-full object-cover ring-2 ring-blue-600/10"
                 />
                 <div className="text-left hidden lg:block">
-                  <p className="text-sm font-bold truncate max-w-25">Pervez</p> 
+                  <p className="text-sm font-bold truncate max-w-25">{session?.user?.name}</p>
                   <p className="text-[10px] text-slate-500">Student</p>
-                </div> 
+                </div>
               </button>
               <div className="absolute right-0 top-12 w-56 bg-white border border-slate-200 rounded-2xl shadow-2xl hidden group-hover:flex flex-col py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                 <div className="px-4 py-3 border-b border-slate-100">
                   <p className="font-bold text-sm">Welcome back!</p>
                   <p className="text-xs truncate text-slate-500">
-                    {/* {session?.user?.email} */} Pervez
+                    {session?.user?.email} 
                   </p>
                 </div>
                 <Link
@@ -129,15 +129,12 @@ export function Navbar() {
                 >
                   <User className="w-4 h-4" /> Settings
                 </Link>
-                <button
-                  
-                  className="px-4 py-2 text-sm text-red-500 hover:bg-red-50 flex items-center gap-3 transition-colors text-left"
-                >
+                <button onClick={handleLogout} className="px-4 py-2 text-sm text-red-500 hover:bg-red-50 flex items-center gap-3 transition-colors text-left">
                   <LogOut className="w-4 h-4" /> Log Out
                 </button>
               </div>
             </div>
-            {/* } */}
+            }
           </div>
 
           <div className="md:hidden flex items-center">
@@ -182,8 +179,11 @@ export function Navbar() {
           >
             Dashboard
           </Link>
+
           <div className="pt-4 border-t border-border mt-4">
-            <div className="grid grid-cols-2 gap-4">
+            {
+              !isPending && !session ? <div className="grid grid-cols-2 gap-4">
+
               <Link href="/login">
                 <Button href="/login" variant="bordered" className="rounded-xl">
                   Login
@@ -194,19 +194,19 @@ export function Navbar() {
                   Join Free
                 </Button>
               </Link>
-            </div>
-
-            <div className="flex flex-col gap-2">
+            </div> : <div className="flex flex-col gap-2">
               <p className="px-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                Account
+                {session?.user?.name}
               </p>
-              <button
-                
-                className="block w-full text-left px-4 py-3 text-base font-medium text-red-500 hover:bg-red-50 rounded-xl"
-              >
+              <button onClick={handleLogout} className="block w-full text-left px-4 py-3 text-base font-medium text-red-500 hover:bg-red-50 rounded-xl">
                 Log Out
               </button>
             </div>
+            }
+            
+            
+
+            
           </div>
         </div>
       )}
