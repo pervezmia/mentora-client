@@ -18,7 +18,7 @@ const LoginPage = () => {
     e.preventDefault();
     console.log(e.currentTarget);
     const formData = new FormData(e.currentTarget);
-    // console.log(formData);
+    console.log(formData);
     const loginData = Object.fromEntries(formData.entries());
     console.log(loginData);
     const { data, error } = await signIn.email({
@@ -89,6 +89,7 @@ const LoginPage = () => {
                 </label>
                 <Input
                   id="email"
+                  defaultValue={"test@mail.com"}
                   required
                   placeholder="Enter your email"
                   type="email"
@@ -108,6 +109,7 @@ const LoginPage = () => {
                 <Input
                   id="password"
                   required
+                  defaultValue={"Pa$$w0rd!"}
                   placeholder="••••••••"
                   type="password"
                   name="password"

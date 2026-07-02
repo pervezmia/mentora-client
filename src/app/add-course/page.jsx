@@ -1,9 +1,10 @@
-import React from 'react';
+
+
 
 const AddCourses = () => {
     return (
         <div>
-            <h3>this is add courses page.</h3>
+            <h2 className="">hello Bangladesh</h2>
         </div>
     );
 };

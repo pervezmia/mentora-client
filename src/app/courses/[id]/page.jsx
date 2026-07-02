@@ -1,15 +1,28 @@
-import { Chip } from "@heroui/react";
+import EnrollmentButton from "@/components/EnrollmentButton";
+import { auth } from "@/lib/auth";
+import { Button, Chip } from "@heroui/react";
 import { BookOpen, Clock, BarChart, Users } from "lucide-react";
+import { headers } from "next/headers";
 import Image from "next/image";
 
-const fetchSingleCourse = async (id) => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/courses/${id}`);
+
+const fetchSingleCourse = async (id, token) => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/courses/${id}`, {
+    headers: {
+      authorization: `Bearer ${token}` || ""
+    }
+  });
   const data = await res.json();
   return data || [];
 };
 export default async function CourseDetails({ params }) {
   const { id } = await params;
-  const course = await fetchSingleCourse(id);
+  const {token} = await auth.api.getToken({
+      headers: await headers(), // headers containing the user's session token
+    });
+
+    console.log(token);
+  const course = await fetchSingleCourse(id,token);
   console.log(course);
 
   const { _id, title, thumbnail, description, category, price, duration, instructor } =
@@ -104,6 +117,7 @@ export default async function CourseDetails({ params }) {
                 ))}
               </ul>
             </div>
+            <EnrollmentButton course={course}></EnrollmentButton>
             <p className="text-center text-xs text-slate-500 font-bold">
               30-Day Money-Back Guarantee • Secure Payment
             </p>
