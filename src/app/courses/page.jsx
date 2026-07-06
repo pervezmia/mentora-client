@@ -12,13 +12,15 @@ import { BookOpen, Filter } from "lucide-react";
 //     return data || [];
 // }
 //searchParams sParams?.searchTerm || ""
-const CoursesPage = async ({  }) => {
-    // console.log(searchParams);
+const CoursesPage = async ({ searchParams }) => {
+    console.log(searchParams);
+    const sParams = await searchParams;
+    console.log(sParams);
     // const sParams = await searchParams;
     // console.log(sParams);
 
 
-    const courses = await fetchCourses();
+    const courses = await fetchCourses(sParams?.searchTerm || "");
 
 
     return (

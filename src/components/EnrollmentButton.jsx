@@ -1,12 +1,14 @@
 "use client"
 import { authClient, useSession } from '@/lib/auth-client';
 import { Button } from '@heroui/react';
+import { useRouter } from 'next/navigation';
 import React from 'react';
 import toast from 'react-hot-toast';
 
 const EnrollmentButton = ({course}) => {
-    const {data: session} = useSession();
-    console.log(session);
+    const {data:session} = useSession();
+    // console.log(session.user);
+    const router = useRouter();
     const handleEnroll = async () => {
         const {data: jwtData} = await authClient.token();
         // console.log(jwtData);
@@ -22,7 +24,10 @@ const EnrollmentButton = ({course}) => {
             studentEmail: session?.user?.email,
             courseTitle: course?.title,
             thumbnail: course?.thumbnail,
+            courseId: course?._id,
         }
+
+        console.log("updatedEnroll Data ",updatedData);
 
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/enrollments/${course._id}`, {
                 method: "PATCH",
@@ -36,6 +41,16 @@ const EnrollmentButton = ({course}) => {
             const data = await res.json();
             
             console.log(data,"hey data");
+
+            if(!data){
+                toast.error("Something is wrong!");
+                return
+            }
+            if(data){
+                toast.success("Enroll done!");
+                
+                router.push("/dashboard");
+            }
         }
         
 

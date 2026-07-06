@@ -23,17 +23,20 @@ export default async function CourseDetails({ params }) {
 
     console.log(token);
   const course = await fetchSingleCourse(id,token);
-  console.log(course);
+  // console.log(course);
 
-  const { _id, title, thumbnail, description, category, price, duration, instructor } =
+  const { _id, title, thumbnail, description, enrollCount, category, price, duration, instructor } =
     course;
+
+    console.log(course, "this courses");
 
   const featuredItems = [
       { icon: Clock, label: course.duration || '12h 30m' },
       { icon: BarChart, label: course.level || 'Beginner' },
       { icon: BookOpen, label: `${course.totalLessons || 24} Lessons` },
-      { icon: Users, label: `${course.enrollmentCount || 0} Students` },
+      { icon: Users, label: `${enrollCount || 0} Students` },
   ];
+  console.log(enrollCount);
   return (
     <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">

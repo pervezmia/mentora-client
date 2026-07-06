@@ -181,7 +181,7 @@ const Hero = () => {
                                 <div className="absolute -inset-1 bg-linear-to-r from-primary to-blue-600 rounded-[2.5rem] blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
                                 <div className="relative bg-white p-2 rounded-[2.5rem] shadow-2xl overflow-hidden aspect-video lg:aspect-square">
                                     <Image
-                                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop"
+                                        src="https://images.unsplash.com/photo-1665211098610-2bbff59df295"
                                         alt="Learning"
                                         fill
                                         className="rounded-[2rem] object-cover transform transition duration-700 group-hover:scale-105"
@@ -276,7 +276,7 @@ const Hero = () => {
                                 <div className="absolute -inset-1 bg-linear-to-r from-primary to-blue-600 rounded-[2.5rem] blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
                                 <div className="relative bg-white p-2 rounded-[2.5rem] shadow-2xl overflow-hidden aspect-video lg:aspect-square">
                                     <Image
-                                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop"
+                                        src="https://images.unsplash.com/photo-1605379399642-870262d3d051"
                                         alt="Learning"
                                         fill
                                         className="rounded-[2rem] object-cover transform transition duration-700 group-hover:scale-105"

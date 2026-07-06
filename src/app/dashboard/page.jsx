@@ -8,9 +8,22 @@ const DashboardPage = async () => {
     const {token} = await auth.api.getToken({
         headers: await headers() 
     });
-    const handedashboard = async () => {
 
-    }
+    const session = await auth.api.getSession({
+        headers: await headers()
+    })
+    console.log(session);
+
+    const res = await fetch (`${process.env.NEXT_PUBLIC_API_URL}/enrollments/${session?.user?.id}`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+    const enrollments = await res.json();
+    console.log(enrollments);
+
+
+    
     return (
         <div className="max-w-6xl mx-auto px-4 py-12">
             <div className="flex flex-col md:flex-row gap-8 items-start">
@@ -18,18 +31,18 @@ const DashboardPage = async () => {
                 <div className="w-full md:w-1/4">
                     <div className="p-6 bg-white border rounded-2xl">
                         <Image
-                            src="https://ui-avatars.com/api/?name=Test+Instructor&background=random"
-                            alt="profile"
+                            src={session?.user?.image}
+                            alt={session?.user?.name}
                             width={96}
                             height={96}
                             className="w-24 h-24 rounded-full"
                         />
 
                         <h2 className="text-xl font-bold mt-4">
-                            Test Instructor
+                            {session?.user?.name}
                         </h2>
                         <p className="text-sm text-slate-500">
-                            test@gmail.com
+                            {session?.user?.email}
                         </p>
                     </div>
                 </div>
@@ -39,7 +52,7 @@ const DashboardPage = async () => {
                     <h1 className="text-3xl font-bold mb-6">My Enrolled Courses</h1>
 
                     <div className="space-y-4">
-                        <EnrollmentCard />
+                        <EnrollmentCard enrollments={enrollments}/>
 
 
                     </div>

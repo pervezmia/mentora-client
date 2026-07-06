@@ -7,24 +7,40 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 const SearchBar = () => {
+  // const [search, setSearch] = useState();
+  // const router = useRouter();
+  // const searchParams = useSearchParams();
+  // // console.log(searchParams);
+
+  // const handleSearch = () => {
+  //   const params = new URLSearchParams(searchParams.toString())
+  //   // ?filter= ?searchTerm=node
+  //   if (search) {
+  //     params.set("searchTerm", search)
+  //   } else {
+  //     params.delete("searchTerm")
+  //   }
+  //   router.push(`/courses?${params.toString()}`)
+
+
+  // }value={search}  onChange={(e) => setSearch(e.target.value)}
+
   const [search, setSearch] = useState();
-  const router = useRouter();
+  const router =  useRouter();
   const searchParams = useSearchParams();
-  // console.log(searchParams);
+  console.log(searchParams);
 
   const handleSearch = () => {
     const params = new URLSearchParams(searchParams.toString())
-    // ?filter= ?searchTerm=node
-    if (search) {
-      params.set("searchTerm", search)
+    if(search){
+        params.set("searchTerm", search)
     } else {
-      params.delete("searchTerm")
+        params.delete("searchTerm")
     }
+
     router.push(`/courses?${params.toString()}`)
-
-
-  }
-
+    
+  } 
   return (
     <div className="relative flex items-center bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-4 focus-within:ring-blue-600/10 focus-within:border-blue-600 transition-all overflow-hidden">
 
