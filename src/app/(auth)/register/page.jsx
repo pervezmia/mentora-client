@@ -16,11 +16,11 @@ const RegisterPage = () => {
   // const notifyOk = () => toast('Register is successfully done.');
   const handleRegister = async (e) => {
     e.preventDefault();
-    console.log(e.currentTarget);
+    // console.log(e.currentTarget);
     const formData = new FormData(e.currentTarget);
     // console.log(formData);
     const registerData = Object.fromEntries(formData.entries());
-    console.log(registerData);
+    // console.log(registerData);
     const { data, error } = await signUp.email({
       ...registerData,
   

@@ -16,11 +16,11 @@ const LoginPage = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    console.log(e.currentTarget);
+    // console.log(e.currentTarget);
     const formData = new FormData(e.currentTarget);
-    console.log(formData);
+    // console.log(formData);
     const loginData = Object.fromEntries(formData.entries());
-    console.log(loginData);
+    // console.log(loginData);
     const { data, error } = await signIn.email({
       ...loginData,
       callbackURL: "/",

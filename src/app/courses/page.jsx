@@ -13,9 +13,9 @@ import { BookOpen, Filter } from "lucide-react";
 // }
 //searchParams sParams?.searchTerm || ""
 const CoursesPage = async ({ searchParams }) => {
-    console.log(searchParams);
+    // console.log(searchParams);
     const sParams = await searchParams;
-    console.log(sParams);
+    // console.log(sParams);
     // const sParams = await searchParams;
     // console.log(sParams);
 

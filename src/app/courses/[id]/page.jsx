@@ -28,7 +28,7 @@ export default async function CourseDetails({ params }) {
   const { _id, title, thumbnail, description, enrollCount, category, price, duration, instructor } =
     course;
 
-    console.log(course, "this courses");
+    // console.log(course, "this courses");
 
   const featuredItems = [
       { icon: Clock, label: course.duration || '12h 30m' },
@@ -36,7 +36,7 @@ export default async function CourseDetails({ params }) {
       { icon: BookOpen, label: `${course.totalLessons || 24} Lessons` },
       { icon: Users, label: `${enrollCount || 0} Students` },
   ];
-  console.log(enrollCount);
+  // console.log(enrollCount);
   return (
     <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">

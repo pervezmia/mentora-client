@@ -25,7 +25,7 @@ const CancelEnrollButton = ({courseId}) => {
             }
         )
         const data = await res.json();
-        console.log(data, "delete data");
+        // console.log(data, "delete data");
 
         if(!data){
             toast.error("Something is wrong");

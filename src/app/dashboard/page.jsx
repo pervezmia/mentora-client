@@ -12,15 +12,15 @@ const DashboardPage = async () => {
     const session = await auth.api.getSession({
         headers: await headers()
     })
-    console.log(session);
+    // console.log(session);
 
-    const res = await fetch (`${process.env.NEXT_PUBLIC_API_URL}/enrollments/${session?.user?.id}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/enrollments/${session?.user?.id}`, {
         headers: {
             Authorization: `Bearer ${token}`
         }
     });
     const enrollments = await res.json();
-    console.log(enrollments);
+    // console.log(enrollments);
 
 
     
